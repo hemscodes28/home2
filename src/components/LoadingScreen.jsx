@@ -5,7 +5,7 @@ import '../styles/animations.css';
 
 /**
  * LoadingScreen Component
- * Full-screen loading page with new animated loader
+ * Full-screen loading page with new animated loader and torn paper particles
  */
 const LoadingScreen = ({ onComplete }) => {
   const { progress } = useLoaderProgress();
@@ -63,16 +63,28 @@ const LoadingScreen = ({ onComplete }) => {
       {/* Main Image Container */}
       {/* Main Image Container - only show during initial loading, hide for Ready screen */}
       {!showReady && (
-        <div className="absolute inset-0 flex items-center justify-center z-20">
-          <div className="relative">
-            <div className="vignette" />
+        <div className="absolute inset-0 z-20">
+          <div className="relative w-full h-full">
+            {/* Background gradient overlay for depth */}
+            <div className="absolute inset-0 bg-gradient-to-br from-int-black/20 via-transparent to-int-navy/30 z-10" />
+            
             <img
-              src="/assets/loading-hero2.jpeg"
+              src="/assets/loading-hero2.png"
               alt="INTELLINA 2K26"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
               style={{
-                filter: 'drop-shadow(0 0 30px rgba(255, 46, 46, 0.2))',
-                maxHeight: '100vh'
+                filter: 'brightness(1.15) contrast(1.1) saturate(1.05)',
+                transform: 'scale(1.02)', // Slight zoom for dynamic feel
+                animation: 'subtle-zoom 20s ease-in-out infinite alternate'
+              }}
+            />
+            
+            {/* Subtle animated overlay for atmosphere */}
+            <div 
+              className="absolute inset-0 z-20"
+              style={{
+                background: 'radial-gradient(circle at 30% 40%, rgba(255, 46, 46, 0.03) 0%, transparent 50%), radial-gradient(circle at 70% 60%, rgba(255, 46, 46, 0.02) 0%, transparent 50%)',
+                animation: 'pulse-overlay 8s ease-in-out infinite'
               }}
             />
           </div>
@@ -120,7 +132,11 @@ const LoadingScreen = ({ onComplete }) => {
         ) : (
           // Ready to roar screen (shown for 5s) - full black quote box
           <div className="flex flex-col items-center">
-            <div className="p-8 bg-black rounded-md shadow-lg max-w-3xl">
+            <div className="p-8 bg-black rounded-md shadow-lg max-w-3xl border-2 border-int-glow"
+                 style={{
+                   boxShadow: '0 0 30px rgba(255, 46, 46, 0.5), inset 0 0 30px rgba(255, 46, 46, 0.1)',
+                   animation: 'neon-pulse 2s ease-in-out infinite'
+                 }}>
               <h2 className="text-4xl md:text-5xl font-heading font-extrabold text-white mb-4 text-center">Ready to roar</h2>
               <div className="text-center text-white text-lg md:text-xl">
                 <DecryptedText

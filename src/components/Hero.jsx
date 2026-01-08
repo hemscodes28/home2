@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import '../styles/animations.css';
+import TornPaperParticles from './TornPaperParticles';
 
 /**
  * Hero Component
@@ -115,6 +116,9 @@ const Hero = () => {
           />
         ))}
       </div>
+
+      {/* Torn Paper Particles */}
+      <TornPaperParticles />
 
       {/* Content */}
       <div className="relative z-10 text-center px-4">
