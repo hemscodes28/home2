@@ -1,0 +1,12 @@
+.ribbons-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* minimal defaults; shader handles visuals */
+.ribbons-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
