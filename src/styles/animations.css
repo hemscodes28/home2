@@ -640,6 +640,29 @@
   }
 }
 
+/* Premium border glow animation */
+@keyframes premium-border-glow {
+  0%, 100% {
+    box-shadow: -4px 0 30px rgba(255, 46, 46, 0.6), 
+                -8px 0 50px rgba(255, 46, 46, 0.4),
+                inset 4px 0 20px rgba(255, 46, 46, 0.3);
+  }
+  50% {
+    box-shadow: -4px 0 40px rgba(255, 46, 46, 0.9), 
+                -8px 0 70px rgba(255, 46, 46, 0.6),
+                inset 4px 0 30px rgba(255, 46, 46, 0.5);
+  }
+}
+
+/* Premium info box hover effect */
+.premium-info-box:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 0 30px rgba(255, 46, 46, 0.5), 
+              inset 0 0 30px rgba(255, 46, 46, 0.2),
+              0 10px 40px rgba(255, 46, 46, 0.3) !important;
+  border-color: rgba(255, 46, 46, 1);
+}
+
 /* Magnetic hover effect */
 @keyframes magnetic-pull {
   0% {

@@ -49,16 +49,19 @@ const Navbar = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Left: Logo + INTELLINA (left-most) */}
-            <div className="flex items-center gap-3 flex-shrink-0">
-              <img src="/assets/cit-logo.png" alt="CIT Logo" className="h-10 w-auto" />
-              <div>
-                <div className="text-2xl md:text-3xl font-heading font-bold text-int-glow">INTELLINA</div>
-                <div className="text-sm text-int-glow">2K26</div>
-              </div>
+            {/* Left: CIT Logo - Leftmost position */}
+            <div className="flex items-center flex-shrink-0">
+              <img 
+                src="/assets/cit-logo.png" 
+                alt="CIT Logo" 
+                className="h-12 md:h-14 w-auto opacity-95"
+                style={{
+                  filter: 'drop-shadow(0 0 10px rgba(255, 46, 46, 0.6))'
+                }}
+              />
             </div>
 
-            {/* Spacer to leave a gap for future features */}
+            {/* Spacer to push menu to right */}
             <div className="hidden md:block flex-1" />
 
             {/* Desktop Menu (center/right area) */}
@@ -95,8 +98,6 @@ const Navbar = () => {
                   />
                 </svg>
               </button>
-
-              {/* (removed duplicate right-side logo) */}
             </div>
 
             {/* Mobile Menu Button */}
@@ -156,4 +157,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

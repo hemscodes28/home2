@@ -13,16 +13,9 @@ function App() {
   const [showHomepage, setShowHomepage] = useState(false);
 
   const handleLoadingComplete = () => {
-    // After loading (10-15s handled by LoadingScreen), go straight to homepage
+    // After loading and quote reveal, show homepage
     setLoadingComplete(true);
     setTimeout(() => setShowHomepage(true), 300);
-  };
-
-  const handleTransitionComplete = () => {
-    setTransitionComplete(true);
-    setTimeout(() => {
-      setShowHomepage(true);
-    }, 500);
   };
 
   // Cursor light effect
